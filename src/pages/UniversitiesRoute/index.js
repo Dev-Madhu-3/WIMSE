@@ -1,7 +1,8 @@
 import { Fade } from "react-awesome-reveal";
 import { universitiesData } from '../../assets/data';
 import AppContext from '../../Context/context';
-import { useContext } from 'react';
+import { useContext, useEffect } from 'react';
+import { Link, Navigate, useParams } from 'react-router-dom';
 
 export const Universities = () => {
     const { openedApplyForm, changeApplyFormStatus, updateCourceName,changeFormTitle } = useContext(AppContext);
@@ -35,12 +36,12 @@ export const Universities = () => {
                 
                 {/* Button Overlay */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <button
-                        onClick={()=>onChangeFormStatus("Know More")}
+                    <Link
+                        to={`/universities/${universityData.slug}`}
                         className="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl animate-bounce-slow"
                     >
                         Know More
-                    </button>
+                    </Link>
                 </div>
                 
                 {/* Decorative Elements */}
@@ -93,6 +94,120 @@ export const Universities = () => {
                 </div>
             </div>
         </section>
+    );
+};
+
+export const UniversityDetail = () => {
+    const { slug } = useParams();
+    const university = universitiesData.find((item) => item.slug === slug);
+    const { openedApplyForm, changeApplyFormStatus, updateCourceName, changeFormTitle } = useContext(AppContext);
+
+    useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, [slug]);
+
+    if (!university) {
+        return <Navigate to="/universities" replace />;
+    }
+
+    const onApply = () => {
+        changeFormTitle(`Apply for ${university.name}`);
+        updateCourceName('');
+        changeApplyFormStatus(!openedApplyForm);
+    };
+
+    return (
+      <main className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <Link
+            to="/universities"
+            className="inline-flex items-center mb-6 text-purple-700 font-semibold hover:text-purple-900"
+          >
+            ← Back to universities
+          </Link>
+
+          <section className="overflow-hidden rounded-2xl bg-white shadow-xl">
+            <div className="grid md:grid-cols-[0.85fr_1.15fr]">
+              <div className="min-h-[280px] md:min-h-[420px] bg-slate-100">
+                <img
+                  className="h-full w-full object-cover"
+                  src={university.image}
+                  alt={university.name}
+                />
+              </div>
+              <div className="p-6 sm:p-10">
+                <p className="mb-3 text-sm font-bold uppercase tracking-wider text-purple-600">
+                  Partner University
+                </p>
+                <h1 className="text-3xl sm:text-4xl font-bold text-slate-900">
+                  {university.name}
+                </h1>
+                <p className="mt-3 text-slate-600">{university.location}</p>
+                <p className="mt-6 leading-7 text-slate-700">
+                  {university.description}
+                </p>
+
+                <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="rounded-lg border border-slate-200 p-4">
+                    <p className="text-xs font-bold uppercase text-slate-500">
+                      Accreditation
+                    </p>
+                    <p className="mt-1 font-semibold text-slate-900">
+                      {university.accreditation}
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-slate-200 p-4">
+                    <p className="text-xs font-bold uppercase text-slate-500">
+                      Official Website
+                    </p>
+                    <a
+                      className="mt-1 block font-semibold text-purple-700 hover:text-purple-900"
+                      href={university.website}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {university.website}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <button
+                    onClick={onApply}
+                    className="rounded-full bg-purple-700 px-7 py-3 font-bold text-white hover:bg-purple-800"
+                  >
+                    Apply Now
+                  </button>
+                  <a
+                    href={university.website}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-full border border-purple-700 px-7 py-3 font-bold text-purple-700 hover:bg-purple-50"
+                  >
+                    View official page
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="mt-8 rounded-2xl bg-white p-6 sm:p-10 shadow-lg">
+            <h2 className="text-2xl font-bold text-slate-900">
+              Popular Programs
+            </h2>
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {university.programs.map((program) => (
+                <div
+                  key={program}
+                  className="rounded-lg bg-slate-100 px-4 py-3 font-semibold text-slate-800"
+                >
+                  {program}
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      </main>
     );
 };
 

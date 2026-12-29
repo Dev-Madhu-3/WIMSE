@@ -7,7 +7,7 @@ import { AnimatePresence } from 'framer-motion'
 import AppContext from './Context/context'
 import Home from './pages/Home'
 import CoursesRoute from './pages/CoursesRoute'
-import UniversitiesRoute from './pages/UniversitiesRoute'
+import UniversitiesRoute, { UniversityDetail } from './pages/UniversitiesRoute'
 import AboutRoute from './pages/AboutRoute'
 import RegularRoute from './pages/RegularRoute'
 import PhDRoute from './pages/PhDRoute'
@@ -76,6 +76,14 @@ function AnimatedAppRoutes() {
           element={
             <MainLayout>
               <UniversitiesRoute />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/universities/:slug"
+          element={
+            <MainLayout>
+              <UniversityDetail />
             </MainLayout>
           }
         />
